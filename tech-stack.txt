@@ -1,0 +1,72 @@
+========================================================================
+                      CONVERTA2Z - TECH STACK OVERVIEW
+========================================================================
+
+ConvertA2Z is a highly secure, full-stack, responsive web application
+built using a modern, unified JavaScript/TypeScript ecosystem.
+
+Below is the detailed breakdown of the architectural layers, libraries,
+and technologies used to implement this platform.
+
+------------------------------------------------------------------------
+1. FRONTEND ARCHITECTURE (Client-Side)
+------------------------------------------------------------------------
+* Framework: React 18+ (Functional Components & Hooks)
+* Build Tool & Dev Server: Vite (Lightning-fast bundling & asset pipeline)
+* Programming Language: TypeScript (Strict static typing & safety)
+* Styling & UI:
+  - Tailwind CSS: Utility-first CSS framework for responsive design.
+  - Lucide React: Clean, consistent, lightweight SVG icon package.
+  - Motion (framer-motion): Smooth animations and interactive transitions.
+* SPA Routing/State:
+  - Component-driven tab management.
+  - Rich interactive state dashboards (Conversion Queue, PDF Tools,
+    AI Document Assistant, Mock Billing/SaaS Paywall).
+
+------------------------------------------------------------------------
+2. BACKEND ARCHITECTURE (Server-Side)
+------------------------------------------------------------------------
+* Runtime Environment: Node.js (V8 JavaScript Runtime)
+* Web Server Framework: Express (Robust HTTP server framework)
+* Compilation & Bundling:
+  - Development: tsx (Direct TypeScript execution in watch-mode)
+  - Production: esbuild (Blazing fast bundling into a self-contained CJS bundle)
+* Database/Persistence:
+  - server-db.json: File-based JSON database keeping track of mock users,
+    SaaS subscription plans, security logs, and conversion histories.
+  - In-memory Buffer Engine: Translates, reads, and processes documents directly
+    in safe, non-persistent memory caches.
+  - Local Disk Cleanups: 24-hour retention scheduler for transient processed assets.
+
+------------------------------------------------------------------------
+3. DOCUMENT PROCESSING ENGINE (PDF Engine)
+------------------------------------------------------------------------
+* Library: pdf-lib (Interactive PDF creation and modification)
+* Capabilities Implemented:
+  - PDF Generation: Compiles TXT, MD, CSV, and HTML directly to standard-compliant PDF files.
+  - Image-to-PDF: Embeds JPG and PNG into high-fidelity PDF pages.
+  - PDF Utilities: Handles PDF merging, splitting, watermarking, and rotations.
+  - Character Encoding Safety: Includes custom Unicode-to-WinAnsi character mappings
+    to prevent PDF compilation crashes (e.g., converting "→" to "->").
+
+------------------------------------------------------------------------
+4. ARTIFICIAL INTELLIGENCE CORE (Gemini 3.5 API)
+------------------------------------------------------------------------
+* SDK: @google/genai (Google's official next-generation GenAI TypeScript SDK)
+* AI Model: models/gemini-3.5-flash (Fast, accurate, multimodal intelligence)
+* Features Handled:
+  - High-Precision OCR: Transcribes text out of scanned documents and images.
+  - Smart Summarization: Analyzes layouts to output markdown-brief summaries.
+  - Live AI Assistant Chat: Allows conversational queries about uploaded files.
+  - Intelligent Translation: Translates multi-page documents to target languages.
+  - Draft Document Generation: Generates highly stylized professional markdown documents
+    from short text prompts, then automatically builds a downloadable PDF.
+
+========================================================================
+                         SECURITY & COMPLIANCE
+========================================================================
+* End-to-End Encryption Sandbox
+* Client-Side Secure Environment variables (prefixed with VITE_)
+* Isolated Server-Side Secret Management (GEMINI_API_KEY kept off-client)
+* Safe Buffer-only Parsing (No long-term databases index file contents)
+========================================================================

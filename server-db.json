@@ -1,0 +1,217 @@
+{
+  "users": [
+    {
+      "id": "u-1",
+      "email": "admin@universalconverter.com",
+      "name": "SaaS Admin",
+      "plan": "admin",
+      "createdAt": "2026-07-04T10:42:47.162Z",
+      "conversionsToday": 0,
+      "totalConversions": 142,
+      "storageUsed": 23145678,
+      "password": "admin123"
+    },
+    {
+      "id": "u-2",
+      "email": "user@universalconverter.com",
+      "name": "Demo User",
+      "plan": "free",
+      "createdAt": "2026-07-04T10:42:47.163Z",
+      "conversionsToday": 3,
+      "totalConversions": 24,
+      "storageUsed": 4123450,
+      "password": "user123"
+    },
+    {
+      "id": "u-3dz80rnjh",
+      "email": "mohapatrapriyaranjan00@gmail.com",
+      "name": "Priyaranjan Mohapatra",
+      "plan": "free",
+      "createdAt": "2026-07-04T10:56:17.818Z",
+      "conversionsToday": 1,
+      "totalConversions": 1,
+      "storageUsed": 8072,
+      "password": "Teat123@"
+    }
+  ],
+  "conversions": [
+    {
+      "id": "job-t2grdprpv",
+      "userId": "u-3dz80rnjh",
+      "sourceFile": {
+        "id": "f-src",
+        "name": "sarmak-solutions-partner-program-guide.md",
+        "size": 6919,
+        "type": "md",
+        "uploadedAt": "2026-07-04T11:05:07.480Z"
+      },
+      "targetFormat": "pdf",
+      "status": "completed",
+      "progress": 100,
+      "convertedFile": {
+        "id": "out-sqfuxjsrc",
+        "name": "sarmak-solutions-partner-program-guide.pdf",
+        "size": 8072,
+        "type": "pdf",
+        "url": "/api/download/out-sqfuxjsrc.pdf",
+        "uploadedAt": "2026-07-04T11:05:07.480Z"
+      },
+      "createdAt": "2026-07-04T11:05:07.480Z",
+      "isFavorite": false
+    },
+    {
+      "id": "job-1",
+      "userId": "u-2",
+      "sourceFile": {
+        "id": "file-1",
+        "name": "resume_draft.docx",
+        "size": 125000,
+        "type": "docx",
+        "uploadedAt": "2026-07-04T09:42:47.163Z"
+      },
+      "targetFormat": "pdf",
+      "status": "completed",
+      "progress": 100,
+      "convertedFile": {
+        "id": "file-1-out",
+        "name": "resume_draft.pdf",
+        "size": 98000,
+        "type": "pdf",
+        "uploadedAt": "2026-07-04T09:42:57.163Z"
+      },
+      "createdAt": "2026-07-04T09:42:47.163Z",
+      "isFavorite": true
+    },
+    {
+      "id": "job-2",
+      "userId": "u-2",
+      "sourceFile": {
+        "id": "file-2",
+        "name": "scanned_invoice.png",
+        "size": 850000,
+        "type": "png",
+        "uploadedAt": "2026-07-04T08:42:47.163Z"
+      },
+      "targetFormat": "pdf",
+      "status": "completed",
+      "progress": 100,
+      "convertedFile": {
+        "id": "file-2-out",
+        "name": "scanned_invoice.pdf",
+        "size": 540000,
+        "type": "pdf",
+        "uploadedAt": "2026-07-04T08:42:57.163Z"
+      },
+      "createdAt": "2026-07-04T08:42:47.163Z",
+      "isFavorite": false
+    }
+  ],
+  "settings": {
+    "maxUploadSizeFree": 50,
+    "maxUploadSizePremium": 5000,
+    "maxConversionsFreePerDay": 5,
+    "autoDeleteDurationHours": 24
+  },
+  "logs": [
+    {
+      "timestamp": "2026-07-04T11:23:56.661Z",
+      "type": "info",
+      "message": "User logged in: admin@universalconverter.com"
+    },
+    {
+      "timestamp": "2026-07-04T11:22:10.283Z",
+      "type": "info",
+      "message": "System settings updated by administrator."
+    },
+    {
+      "timestamp": "2026-07-04T11:20:15.224Z",
+      "type": "info",
+      "message": "User logged in: admin@universalconverter.com"
+    },
+    {
+      "timestamp": "2026-07-04T11:08:57.107Z",
+      "type": "info",
+      "message": "Server booted up successfully. Bound to port 3000"
+    },
+    {
+      "timestamp": "2026-07-04T11:08:52.503Z",
+      "type": "info",
+      "message": "Server booted up successfully. Bound to port 3000"
+    },
+    {
+      "timestamp": "2026-07-04T11:05:07.481Z",
+      "type": "info",
+      "message": "Conversion completed: sarmak-solutions-partner-program-guide.md -> sarmak-solutions-partner-program-guide.pdf"
+    },
+    {
+      "timestamp": "2026-07-04T11:00:02.400Z",
+      "type": "info",
+      "message": "Server booted up successfully. Bound to port 3000"
+    },
+    {
+      "timestamp": "2026-07-04T10:59:56.319Z",
+      "type": "info",
+      "message": "Server booted up successfully. Bound to port 3000"
+    },
+    {
+      "timestamp": "2026-07-04T10:57:08.789Z",
+      "type": "error",
+      "message": "Conversion failed for sarmak-solutions-partner-program-guide.md: WinAnsi cannot encode \"→\" (0x2192)"
+    },
+    {
+      "timestamp": "2026-07-04T10:57:08.706Z",
+      "type": "info",
+      "message": "Starting conversion: sarmak-solutions-partner-program-guide.md (md) -> pdf"
+    },
+    {
+      "timestamp": "2026-07-04T10:56:17.818Z",
+      "type": "info",
+      "message": "User registered: mohapatrapriyaranjan00@gmail.com"
+    },
+    {
+      "timestamp": "2026-07-04T10:54:52.617Z",
+      "type": "info",
+      "message": "Server booted up successfully. Bound to port 3000"
+    },
+    {
+      "timestamp": "2026-07-04T10:54:47.310Z",
+      "type": "info",
+      "message": "Server booted up successfully. Bound to port 3000"
+    },
+    {
+      "timestamp": "2026-07-04T10:45:27.004Z",
+      "type": "info",
+      "message": "Server booted up successfully. Bound to port 3000"
+    },
+    {
+      "timestamp": "2026-07-04T10:45:21.601Z",
+      "type": "info",
+      "message": "Server booted up successfully. Bound to port 3000"
+    },
+    {
+      "timestamp": "2026-07-04T10:42:48.234Z",
+      "type": "info",
+      "message": "Server booted up successfully. Bound to port 3000"
+    },
+    {
+      "timestamp": "2026-07-04T10:42:47.163Z",
+      "type": "info",
+      "message": "Database initialized successfully."
+    },
+    {
+      "timestamp": "2026-07-04T10:42:47.163Z",
+      "type": "info",
+      "message": "Universal File Converter engine loaded."
+    }
+  ],
+  "payments": [
+    {
+      "id": "p-1",
+      "userId": "u-2",
+      "amount": 9.99,
+      "plan": "premium",
+      "status": "completed",
+      "date": "2026-07-02T10:42:47.163Z"
+    }
+  ]
+}

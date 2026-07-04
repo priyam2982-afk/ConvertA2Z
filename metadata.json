@@ -1,0 +1,6 @@
+{
+  "name": "ConvertA2Z",
+  "description": "A premium SaaS platform to convert almost any file to PDF and back, featuring AI OCR, document summarization, PDF utilities, and a secure dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
