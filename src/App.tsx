@@ -14,6 +14,7 @@ import AdminPanel from './components/AdminPanel';
 import LoginModal from './components/LoginModal';
 import PricingModal from './components/PricingModal';
 import SettingsModal from './components/SettingsModal';
+import ChangePasswordModal from './components/ChangePasswordModal';
 import Footer from './components/Footer';
 import { User, ConversionJob } from './types';
 
@@ -203,6 +204,15 @@ export default function App() {
         onClose={() => setIsSettingsOpen(false)}
         user={user}
         onClearLocalCache={handleClearLocalCache}
+      />
+
+      <ChangePasswordModal
+        isOpen={!!(user && user.mustChangePassword)}
+        user={user}
+        token={token}
+        onSuccess={(updatedUser) => {
+          setUser(updatedUser);
+        }}
       />
 
     </div>

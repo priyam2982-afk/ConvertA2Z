@@ -303,8 +303,9 @@ app.post('/api/auth/login', (req, res) => {
   }
 
   addLog('info', `User logged in: ${email}`);
+  const mustChangePassword = user.plan === 'admin' && (user.password === 'admin123' || !user.hasChangedPassword);
   const { password: _, ...userWithoutPassword } = user;
-  res.json({ user: userWithoutPassword, token: 'mock-jwt-token-' + user.id });
+  res.json({ user: { ...userWithoutPassword, mustChangePassword }, token: 'mock-jwt-token-' + user.id });
 });
 
 app.get('/api/auth/me', (req, res) => {
@@ -321,8 +322,45 @@ app.get('/api/auth/me', (req, res) => {
     return res.status(401).json({ error: 'User not found.' });
   }
 
+  const mustChangePassword = user.plan === 'admin' && (user.password === 'admin123' || !user.hasChangedPassword);
   const { password: _, ...userWithoutPassword } = user;
-  res.json({ user: userWithoutPassword });
+  res.json({ user: { ...userWithoutPassword, mustChangePassword } });
+});
+
+app.post('/api/auth/change-password', (req, res) => {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer mock-jwt-token-')) {
+    return res.status(401).json({ error: 'Unauthorized.' });
+  }
+
+  const userId = authHeader.replace('Bearer mock-jwt-token-', '');
+  const { currentPassword, newPassword } = req.body;
+
+  if (!currentPassword || !newPassword) {
+    return res.status(400).json({ error: 'Current password and new password are required.' });
+  }
+
+  const db = getDb();
+  const user = db.users.find((u: any) => u.id === userId);
+
+  if (!user) {
+    return res.status(404).json({ error: 'User not found.' });
+  }
+
+  if (user.password !== currentPassword) {
+    return res.status(400).json({ error: 'Incorrect current password.' });
+  }
+
+  user.password = newPassword;
+  user.hasChangedPassword = true;
+  saveDb(db);
+
+  addLog('info', `Password updated successfully for ${user.email}`);
+  const { password: _, ...userWithoutPassword } = user;
+  res.json({ 
+    success: true, 
+    user: { ...userWithoutPassword, mustChangePassword: false, hasChangedPassword: true }
+  });
 });
 
 // --- FILE CONVERSIONS ---

@@ -12,6 +12,8 @@ export interface User {
   conversionsToday: number;
   totalConversions: number;
   storageUsed: number; // in bytes
+  hasChangedPassword?: boolean;
+  mustChangePassword?: boolean;
 }
 
 export interface FileMetadata {

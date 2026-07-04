@@ -20,6 +20,7 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
   const [name, setName] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
@@ -27,6 +28,7 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
     e.preventDefault();
     setIsProcessing(true);
     setError(null);
+    setInfo(null);
 
     const endpoint = isRegister ? '/api/auth/register' : '/api/auth/login';
     const payload = isRegister ? { email, password, name } : { email, password };
@@ -54,32 +56,20 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
   };
 
   // Preset accounts helper for rapid evaluation
-  const handleQuickLogin = async (presetType: 'admin' | 'user') => {
-    setIsProcessing(true);
+  const handleQuickLogin = (presetType: 'admin' | 'user') => {
+    setIsRegister(false);
     setError(null);
+    
     const presetEmail = presetType === 'admin' ? 'admin@universalconverter.com' : 'user@universalconverter.com';
     const presetPassword = presetType === 'admin' ? 'admin123' : 'user123';
 
-    try {
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: presetEmail, password: presetPassword })
-      });
-
-      if (!response.ok) {
-        const data = await response.json();
-        throw new Error(data.error || 'Authentication failed.');
-      }
-
-      const result = await response.json();
-      onLoginSuccess(result.user, result.token);
-      onClose();
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
-      setIsProcessing(false);
-    }
+    setEmail(presetEmail);
+    setPassword(presetPassword);
+    
+    setInfo(`Loaded ${presetType === 'admin' ? 'Admin' : 'User'} credentials!
+Email: ${presetEmail}
+Password: ${presetPassword}
+Please click "Sign In" to proceed.`);
   };
 
   return (
@@ -108,9 +98,16 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }: LoginMod
         {/* FORM */}
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="rounded-xl bg-rose-50 border border-rose-100 p-3 text-xs text-rose-700 flex items-start space-x-2">
+            <div className="rounded-xl bg-rose-50 border border-rose-100 p-3 text-xs text-rose-700 flex items-start space-x-2 animate-in fade-in slide-in-from-top-1 duration-150">
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
               <span>{error}</span>
+            </div>
+          )}
+
+          {info && (
+            <div className="rounded-xl bg-indigo-50 border border-indigo-100 p-3 text-xs text-indigo-800 flex items-start space-x-2 whitespace-pre-line animate-in fade-in slide-in-from-top-1 duration-150">
+              <CheckCircle className="h-4 w-4 shrink-0 mt-0.5 text-indigo-500" />
+              <span>{info}</span>
             </div>
           )}
 
