@@ -45,7 +45,7 @@ export default function LandingPage({
           </div>
 
           <h1 className="font-sans text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl max-w-4xl mx-auto leading-tight">
-            CCCCCCCCCCCCCCCCCCConvert almost <span className="text-indigo-600">any file format</span> to PDF and back, instantly.
+            Convert almost <span className="text-indigo-600">any file format</span> to PDF and back, instantly.
           </h1>
 
           <p className="mt-4 text-sm leading-6 text-slate-500 max-w-2xl mx-auto font-medium">
